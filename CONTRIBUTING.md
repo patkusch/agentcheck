@@ -25,6 +25,10 @@ Every test should pass before you start and after you finish.
 - agentcheck does no checking of its own. If a finding is wrong, the fix belongs in the tool that made it (leash, skillgate or mandata). Open the issue there, or here if you are not sure which.
 - Do not put real passwords, keys or private data in test files or examples. Use made-up ones.
 
+## If you change the example permission file
+
+Git may hide `examples/risky/.claude/settings.local.json` from you, because Claude Code adds `.claude/settings.local.json` to your personal ignore list. The file is meant to be in this repo, so add it with `git add -f examples/risky/.claude/settings.local.json`.
+
 ## Report a problem
 
 Open an issue and fill in the form. If it is a security problem, follow [SECURITY.md](SECURITY.md) and report it privately instead.
