@@ -74,10 +74,15 @@ def mandata(data, root):
         where = f"{f.get('file', '')}:{f['line']}" if f.get("line") else f.get("file", "")
         items.append(Item("mandata", tier, where, f"{f.get('said', '')}: {f.get('message', '')}"))
     files = data.get("files", [])
-    if not files:
+    settings = data.get("settings", [])  # hooks and tool server files; older mandata does not send this
+    if not files and not settings:
         return items, "found no instruction files (CLAUDE.md, AGENTS.md and the like)"
+    read = [_plural(len(files), "instruction file")] if files else []
+    if settings:
+        read.append(_plural(len(settings), "settings file"))
+    read = " and ".join(read)
     wrong = sum(1 for i in items if i.tier == FIX)
     stale = sum(1 for i in items if i.tier == CHECK)
     if not items:
-        return items, f"read {_plural(len(files), 'instruction file')}, everything it could test is still true"
-    return items, f"read {_plural(len(files), 'instruction file')}: {wrong} wrong now, {stale} probably stale"
+        return items, f"read {read}, everything it could test is still true"
+    return items, f"read {read}: {wrong} wrong now, {stale} probably stale"

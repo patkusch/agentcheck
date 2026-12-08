@@ -9,6 +9,10 @@ def finding(level, said="npm run lint", message="package.json has no \"lint\" sc
 
 
 class Mandata(unittest.TestCase):
+    def test_settings_files_are_counted_even_with_no_instruction_files(self):
+        _, summary = normalize.mandata({"files": [], "settings": [".claude/settings.json"], "findings": []}, "/repo")
+        self.assertEqual(summary, "read 1 settings file, everything it could test is still true")
+
     def test_a_wrong_claim_is_fix_first_and_a_probably_stale_one_is_check(self):
         data = {"files": ["CLAUDE.md"], "errors": 1, "warnings": 1, "findings": [finding("error"), finding("warn")]}
         items, _ = normalize.mandata(data, "/repo")
