@@ -4,7 +4,7 @@
 
 One plain-English page about how safe a repo is to hand to a coding agent.
 
-Before you let an AI coding agent work in a project, three things are worth a look. What the agent is allowed to do without asking, and whether a password got saved into that list. Whether any agent "skill" in the project is doing something sneaky. And whether the instruction files you wrote for the agent are still true. I wrote one small tool for each: [leash](https://github.com/patkusch/leash), [skillgate](https://github.com/patkusch/skillgate) and [mandata](https://github.com/patkusch/mandata). agentcheck runs all three on a repo and puts what they find in one list, most urgent first.
+Before you let an AI coding agent work in a project, three things are worth a look. What the agent is allowed to do without asking, and whether a password got saved into that list. Whether any agent "skill" in the project is doing something sneaky. And whether the instruction files you wrote for the agent, and the hooks and tool servers in its settings, still point at things that exist. I wrote one small tool for each: [leash](https://github.com/patkusch/leash), [skillgate](https://github.com/patkusch/skillgate) and [mandata](https://github.com/patkusch/mandata). agentcheck runs all three on a repo and puts what they find in one list, most urgent first.
 
 It does no checking of its own. It runs on your computer, reads files, and sends nothing anywhere.
 
