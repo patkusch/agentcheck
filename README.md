@@ -78,7 +78,7 @@ leash is told not to read your home folder or ask GitHub anything, so a run only
 
 ## Tests
 
-68 tests, no network. Most use stand-ins for the three tools. The tests that run the real tools on the two projects in `examples/` (one healthy, one with planted problems) run in CI, which installs all three. `python -m unittest discover -s tests`.
+69 tests, no network. Most use stand-ins for the three tools. The tests that run the real tools on the two projects in `examples/` (one healthy, one with planted problems) run in CI, which installs all three. `python -m unittest discover -s tests`.
 
 ## Licence
 
