@@ -8,3 +8,9 @@ authors:
     given-names: "Patricia"
 repository-code: "https://github.com/patkusch/agentcheck"
 license: MIT
+keywords:
+  - ai-agents
+  - audit
+  - claude-code
+  - cli
+  - security
