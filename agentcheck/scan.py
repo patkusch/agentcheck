@@ -47,7 +47,10 @@ def run_all(path, only=None, skip=(), runner=subprocess_runner, commands=None) -
         status, version, data, note = run_tool(tool, root, runner=runner, command=commands.get(name))
         run = ToolRun(name, status, version=version, note=note)
         if status == model.OK:
-            run.items, run.summary = NORMALIZERS[name](data, root)
+            try:
+                run.items, run.summary = NORMALIZERS[name](data, root)
+            except (AttributeError, KeyError, TypeError, ValueError):
+                run.status, run.note = model.FAILED, "its answer is not in the shape agentcheck expects. Try updating it"
         elif status == model.NOTHING:
             run.summary = NOTHING_TEXT[name]
         report.runs.append(run)

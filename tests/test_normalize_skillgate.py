@@ -48,8 +48,9 @@ class Skillgate(unittest.TestCase):
         _, text = normalize.skillgate([skill("a", "ok", [])], ROOT)
         self.assertEqual(text, "checked 1 skill: 1 fine")
 
-    def test_an_answer_that_is_not_a_list_gives_nothing_instead_of_crashing(self):
-        self.assertEqual(normalize.skillgate({"unexpected": True}, ROOT), ([], "checked 0 skills"))
+    def test_an_answer_that_is_not_a_list_is_refused_not_read_as_no_skills(self):
+        with self.assertRaises(TypeError):
+            normalize.skillgate({"unexpected": True}, ROOT)
 
 
 if __name__ == "__main__":

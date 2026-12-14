@@ -69,6 +69,14 @@ class Scan(unittest.TestCase):
         self.assertNotIn(run, report.ran())
         self.assertEqual(run.items, [])
 
+    def test_an_answer_in_the_wrong_shape_is_a_broken_tool_and_the_others_still_count(self):
+        for odd in (None, [], "hello", {"findings": ["not a finding"]}):
+            report = self.go(r={"answers": {**ANSWERS, "leash": odd}})
+            self.assertEqual([r.status for r in report.runs], [model.FAILED, model.OK, model.OK])
+            self.assertIn("not in the shape agentcheck expects", report.runs[0].note)
+        report = self.go(r={"answers": {**ANSWERS, "skillgate": {"error": "x"}}})
+        self.assertEqual(report.runs[1].status, model.FAILED)
+
     def test_only_and_skip_choose_which_tools_run(self):
         report = self.go(only=["leash"])
         self.assertEqual([r.status for r in report.runs], [model.OK, model.SKIPPED, model.SKIPPED])

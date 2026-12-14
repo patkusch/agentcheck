@@ -47,7 +47,9 @@ SKILLGATE_FIX = "Read this line. Do not let an agent use the skill until you are
 def skillgate(data, root):
     """skillgate prints a list of {"skill", "path", "verdict", "findings": [{"severity", "file", "line", "message", "snippet"}]}."""
     items = []
-    skills = data if isinstance(data, list) else []
+    if not isinstance(data, list):
+        raise TypeError("skillgate prints a list")
+    skills = data
     verdicts = {"ok": 0, "review": 0, "block": 0}
     for skill in skills:
         verdicts[skill.get("verdict")] = verdicts.get(skill.get("verdict"), 0) + 1
