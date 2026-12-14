@@ -70,6 +70,13 @@ class Json(unittest.TestCase):
         self.assertEqual(set(data["items"][0]), {"tool", "tier", "where", "title", "fix"})
 
 
+class BrokenTool(unittest.TestCase):
+    def test_the_first_line_says_which_tool_broke(self):
+        r = Report(root="/repo", runs=[ToolRun("leash", model.OK), ToolRun("mandata", model.FAILED, note="boom")])
+        self.assertIn("nothing to check. But mandata broke, so this page is not complete.", page.text(r))
+        self.assertNotIn("broke", page.text(Report(root="/repo", runs=[ToolRun("leash", model.OK), ToolRun("mandata", model.MISSING)])))
+
+
 if __name__ == "__main__":
     unittest.main()
 

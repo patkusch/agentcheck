@@ -19,6 +19,12 @@ def _plural(n, word):
 
 
 def _verdict(report):
+    broken = " and ".join(r.name for r in report.broken())
+    gap = f" But {broken} broke, so this page is not complete." if broken and report.ran() else ""
+    return _found(report) + gap
+
+
+def _found(report):
     fix = len(report.items(FIX))
     check = len(report.items(CHECK))
     if not report.ran():

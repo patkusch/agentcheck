@@ -15,4 +15,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - agentcheck could run code from the project it was checking: a folder called `leash`, `skillgate` or `mandata` in the project was started in place of the real tool. The project's folder is no longer searched.
 - If one of the three tools broke and another ran clean, agentcheck exited with 0. It now exits with 2. A tool that is not installed or was skipped still does not fail the run.
+- When a tool breaks, the first line of the page names it and says the page is not complete.
 
