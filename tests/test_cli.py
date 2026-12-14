@@ -58,6 +58,21 @@ class Cli(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("No tool could run", out)
 
+    def test_one_broken_tool_exits_2_even_when_another_ran_clean(self):
+        broken = report()
+        broken.runs.append(ToolRun("mandata", model.FAILED, note="its answer could not be read (boom)"))
+        self.assertEqual(call(["."], broken)[0], 2)
+        self.assertEqual(call([".", "--fail-on", "never"], broken)[0], 0)
+        found = report(FIXME)
+        found.runs.append(ToolRun("mandata", model.FAILED, note="boom"))
+        self.assertEqual(call(["."], found)[0], 1)
+
+    def test_a_tool_that_is_not_installed_or_was_skipped_does_not_fail_the_run(self):
+        for status in (model.MISSING, model.SKIPPED, model.NOTHING):
+            r = report()
+            r.runs.append(ToolRun("mandata", status))
+            self.assertEqual(call(["."], r)[0], 0)
+
     def test_json_prints_the_result_as_data(self):
         code, out, _, _ = call([".", "--json"], report(FIXME))
         self.assertEqual(code, 1)

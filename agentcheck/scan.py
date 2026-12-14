@@ -30,6 +30,10 @@ class Report:
     def ran(self):
         return [r for r in self.runs if r.status in (model.OK, model.NOTHING)]
 
+    def broken(self):
+        """The tools that were started but gave no answer that could be read."""
+        return [r for r in self.runs if r.status == model.FAILED]
+
 
 def run_all(path, only=None, skip=(), runner=subprocess_runner, commands=None) -> Report:
     root = os.path.abspath(path)

@@ -40,6 +40,8 @@ def main(argv=None) -> int:
         return 0
     if result.items("fix") or (args.fail_on == "check" and result.items("check")):
         return 1
+    if result.broken():
+        return 2
     return 0
 
 

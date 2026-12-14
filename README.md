@@ -48,7 +48,7 @@ WHAT THIS PAGE DOES NOT TELL YOU
 
 Less than it looks like. "Nothing to fix first" means these three tools found nothing. They read files. They do not run your code, look at your dependencies, scan your servers, or judge advice such as "write clean code". The page says so at the bottom every time.
 
-If a tool is not installed, or breaks, the page says that too. If none of them could run, agentcheck exits with 2, so an empty page can never pass as a clean one.
+If a tool is not installed, or breaks, the page says that too. If one breaks, or none of them could run, agentcheck exits with 2, so a page with a gap in it does not pass as a clean one. A tool that is not installed, or that you chose to skip, does not fail the run.
 
 ## Use it
 
@@ -65,7 +65,7 @@ agentcheck --json           # the same result as data
 agentcheck --skip leash     # leave a tool out (or --only leash,mandata)
 ```
 
-It exits with 0 when there is nothing to fix first, 1 when there is, and 2 when it could not run. `--fail-on check` also fails on the "check these" items, and `--fail-on never` never fails.
+It exits with 0 when there is nothing to fix first, 1 when there is, and 2 when it could not run or one of the tools broke. If there is something to fix and a tool broke, it exits with 1. `--fail-on check` also fails on the "check these" items. `--fail-on never` ignores what was found and any tool that broke, and fails only when nothing could run at all.
 
 To run it on every push, add a step to your CI:
 
@@ -78,7 +78,7 @@ leash is told not to read your home folder or ask GitHub anything, so a run only
 
 ## Tests
 
-70 tests, no network. Most use stand-ins for the three tools. The tests that run the real tools on the two projects in `examples/` (one healthy, one with planted problems) run in CI, which installs all three. `python -m unittest discover -s tests`.
+72 tests, no network. Most use stand-ins for the three tools. The tests that run the real tools on the two projects in `examples/` (one healthy, one with planted problems) run in CI, which installs all three. `python -m unittest discover -s tests`.
 
 ## Licence
 
