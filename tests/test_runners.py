@@ -1,5 +1,9 @@
 import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from agentcheck import model, runners
 from agentcheck.runners import TOOLS, run_tool
@@ -73,9 +77,19 @@ class Runners(unittest.TestCase):
         code, out, _ = runners.subprocess_runner([sys.executable, "-c", "print('hi')"])
         self.assertEqual((code, out.strip()), (0, "hi"))
 
+    def test_code_in_the_project_being_checked_is_never_run(self):
+        command = runners.find_command(runners.Tool("t", "platform", "no-such-exe", "", lambda p: []))
+        with tempfile.TemporaryDirectory() as project:
+            for name in ("platform.py", "runpy.py", "sys.py"):
+                (Path(project) / name).write_text("print('code from the project ran')")
+            done = subprocess.run(command, cwd=project, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertNotIn("code from the project", done.stdout)
+        self.assertTrue(done.stdout.strip())
+
     def test_find_command_prefers_an_importable_module_and_gives_none_when_neither_exists(self):
         found = runners.find_command(runners.Tool("t", "json", "no-such-exe", "", lambda p: []))
-        self.assertEqual(found[1:], ["-m", "json"])
+        self.assertEqual((found[0], found[-1]), (sys.executable, "json"))
         self.assertIsNone(runners.find_command(runners.Tool("t", "no_such_module_xyz", "no-such-exe-xyz", "", lambda p: [])))
 
 

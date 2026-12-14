@@ -14,6 +14,12 @@ from . import model
 
 TIMEOUT_SECONDS = 180
 
+# `python -m leash` looks in the current folder first. That is usually the project being checked, so a folder
+# called leash in it would be run. This starts the same module with the current folder taken off the list.
+START = ("import os, sys; here = os.path.realpath('.'); "
+         "sys.path[:] = [p for p in sys.path if os.path.realpath(p or '.') != here]; import runpy; "
+         "sys.argv[:] = sys.argv[1:]; runpy.run_module(sys.argv[0], run_name='__main__', alter_sys=True)")
+
 
 @dataclass
 class Tool:
@@ -53,7 +59,7 @@ def find_command(tool: Tool):
     """The words that start the tool, or None when it is not installed here."""
     try:
         if importlib.util.find_spec(tool.module) is not None:
-            return [sys.executable, "-m", tool.module]
+            return [sys.executable, "-c", START, tool.module]
     except (ImportError, ValueError):
         pass
     exe = shutil.which(tool.exe)

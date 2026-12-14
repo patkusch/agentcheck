@@ -11,3 +11,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Advice that repeats word for word is given once and then pointed back to.
 - The mandata line counts agent settings files as well as instruction files (hooks and tool servers that point at missing files are checked since mandata's 2026-12-08 update).
 - `--json`, `--all` (show the small notes), `--only` and `--skip` (choose tools), and `--fail-on fix|check|never` (choose when the exit code is 1).
+
+### Fixed
+- agentcheck could run code from the project it was checking: a folder called `leash`, `skillgate` or `mandata` in the project was started in place of the real tool. The project's folder is no longer searched.
+
