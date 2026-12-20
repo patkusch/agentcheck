@@ -12,6 +12,8 @@ from .scan import run_all
 
 def _names(text):
     names = [n.strip() for n in text.split(",") if n.strip()]
+    if not names:
+        raise argparse.ArgumentTypeError(f"name at least one tool, for example {ORDER[0]}")
     unknown = [n for n in names if n not in ORDER]
     if unknown:
         raise argparse.ArgumentTypeError(f"unknown tool {', '.join(unknown)}. Choose from {', '.join(ORDER)}")
