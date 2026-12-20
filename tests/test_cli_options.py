@@ -1,16 +1,35 @@
 """Option mix-ups that used to run nothing, or everything."""
-import pytest
+import contextlib
+import io
+import tempfile
+import unittest
 
 from agentcheck.cli import main
 
-@pytest.mark.parametrize("given", ["", ",", " , "])
-def test_an_empty_only_is_refused(given, tmp_path, capsys):
-    with pytest.raises(SystemExit) as e:
-        main([str(tmp_path), "--only", given])
-    assert e.value.code == 2
-    assert "name at least one tool" in capsys.readouterr().err
 
-def test_only_and_skip_that_cancel_out_are_refused(tmp_path, capsys):
-    assert main([str(tmp_path), "--only", "leash", "--skip", "leash"]) == 2
-    err = capsys.readouterr().err
-    assert "no tool left to run" in err
+def run(*args):
+    err = io.StringIO()
+    with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stderr(err):
+        try:
+            code = main([folder, *args])
+        except SystemExit as e:
+            code = e.code
+    return code, err.getvalue()
+
+
+class OptionTests(unittest.TestCase):
+    def test_an_empty_only_is_refused(self):
+        for given in ("", ",", " , "):
+            with self.subTest(given=given):
+                code, err = run("--only", given)
+                self.assertEqual(code, 2)
+                self.assertIn("name at least one tool", err)
+
+    def test_only_and_skip_that_cancel_out_are_refused(self):
+        code, err = run("--only", "leash", "--skip", "leash")
+        self.assertEqual(code, 2)
+        self.assertIn("no tool left to run", err)
+
+
+if __name__ == "__main__":
+    unittest.main()
