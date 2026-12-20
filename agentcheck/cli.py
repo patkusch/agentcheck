@@ -34,6 +34,10 @@ def main(argv=None) -> int:
     if not os.path.isdir(args.path):
         print(f"agentcheck: {args.path} is not a folder", file=sys.stderr)
         return 2
+    chosen = [n for n in (args.only or ORDER) if n not in args.skip]
+    if not chosen:
+        print("agentcheck: --only and --skip leave no tool left to run", file=sys.stderr)
+        return 2
     result = run_all(args.path, only=args.only, skip=args.skip)
     print(report.as_json(result) if args.json else report.text(result, show_notes=args.all))
     if not result.ran():
