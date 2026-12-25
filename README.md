@@ -15,7 +15,7 @@ agentcheck: ./examples/risky
 
 14 things to fix first, and 11 to check.
 
-Checked with leash 0.4.2, skillgate 0.1.0, mandata 0.1.0.
+Checked with leash 0.5.1, skillgate 0.2.1, mandata 0.1.1.
 
 FIX THESE FIRST (14)
   1. [leash] .claude/settings.local.json
@@ -35,7 +35,7 @@ FIX THESE FIRST (14)
 WHAT EACH TOOL SAW
   leash      read 1 permission file: 3 critical, 3 high, 4 medium
   skillgate  checked 1 skill: 1 blocked
-  mandata    read 1 instruction file: 2 wrong now, 1 probably stale
+  mandata    read 1 instruction file and 1 settings file: 2 wrong now, 1 probably stale
 
 WHAT THIS PAGE DOES NOT TELL YOU
   An empty list does not mean the repo is safe. It means these tools found nothing.
